@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IITU CyberScience Club — Student Scientific Club &amp; Events Calendar</title>
+  <meta name="description" content="Official page of the IITU CyberScience Student Scientific Club: research tracks, interactive calendar of events, workshops, and membership application." />
+  <meta property="og:title" content="IITU CyberScience Club — Student Scientific Club" />
+  <meta property="og:description" content="Join student research teams, attend weekly seminars, and explore our upcoming scientific events calendar." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://username.github.io/lab09-science-club/" />
+  <meta property="og:image" content="https://via.placeholder.com/1200x630/9B1B30/FFFFFF?text=IITU+CyberScience+Club" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%239B1B30'/%3E%3Ctext x='50%25' y='56%25' text-anchor='middle' fill='%23ffffff' font-family='Georgia,serif' font-size='28' font-weight='bold'%3ECS%3C/text%3E%3C/svg%3E" />
+  <style>
+    :root {
+      --bg: #ffffff;
+      --surface: #f8fafc;
+      --text: #1e293b;
+      --muted: #475569;
+      --accent: #9b1b30;
+      --accent-dark: #7a1425;
+      --border: #cbd5e1;
+      --max-w: 1080px;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0f172a;
+        --surface: #1e293b;
+        --text: #f1f5f9;
+        --muted: #cbd5e1;
+        --accent: #e11d48;
+        --accent-dark: #be123c;
+        --border: #334155;
+      }
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      font-size: 16px;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover, a:focus-visible { text-decoration: underline; }
+    .container { width: 100%; max-width: var(--max-w); margin: 0 auto; padding: 0 20px; }
+
+    header {
+      border-bottom: 1px solid var(--border);
+      background: var(--bg);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+    .nav-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 0;
+    }
+    .brand { font-weight: 700; font-size: 1.15rem; color: var(--text); }
+    nav ul { list-style: none; display: flex; flex-wrap: wrap; gap: 18px; }
+    nav a { font-weight: 500; color: var(--text); padding: 6px 2px; }
+
+    .hero {
+      padding: 56px 0 44px;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 28px;
+      align-items: center;
+    }
+    @media (min-width: 768px) {
+      .hero-grid { grid-template-columns: 1.2fr 0.8fr; }
+    }
+    h1 { font-size: clamp(1.75rem, 3.2vw, 2.5rem); line-height: 1.2; margin-bottom: 14px; }
+    .lead { max-width: 65ch; color: var(--muted); margin-bottom: 22px; }
+    .btn {
+      display: inline-block;
+      background: var(--accent);
+      color: #ffffff;
+      padding: 12px 22px;
+      border-radius: 6px;
+      font-weight: 600;
+      border: none;
+      cursor: pointer;
+    }
+    .btn:hover { background: var(--accent-dark); text-decoration: none; }
+
+    section { padding: 48px 0; }
+    h2 { font-size: 1.6rem; margin-bottom: 18px; }
+    h3 { font-size: 1.15rem; margin-bottom: 8px; }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 20px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 20px;
+    }
+
+    .filter-bar { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 20px; }
+    .filter-btn {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 8px 14px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: 500;
+    }
+    .filter-btn.active { background: var(--accent); color: #ffffff; border-color: var(--accent); }
+
+    .calendar-table { width: 100%; border-collapse: collapse; margin-top: 8px; }
+    .calendar-table th, .calendar-table td {
+      border: 1px solid var(--border);
+      padding: 12px;
+      text-align: left;
+    }
+    .calendar-table th { background: var(--surface); }
+
+    form {
+      max-width: 560px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    label { font-weight: 600; display: block; margin-bottom: 4px; }
+    input, select, textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      background: var(--bg);
+      color: var(--text);
+      font: inherit;
+    }
+    .hp-field { display: none; }
+    .privacy-note { font-size: 0.9rem; color: var(--muted); }
+    .form-status { font-weight: 600; color: var(--accent); min-height: 24px; }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 24px 0;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav-wrap">
+      <a class="brand" href="#top">IITU CyberScience Club</a>
+      <nav aria-label="Primary navigation">
+        <ul>
+          <li><a href="#tracks">Research Tracks</a></li>
+          <li><a href="#calendar">Calendar of Events</a></li>
+          <li><a href="#join">Join Club</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <h1>Student Scientific Club for Cybersecurity &amp; Applied AI</h1>
+          <p class="lead">
+            A student-led research community at IITU uniting undergraduate researchers for weekly seminars,
+            CTF &amp; security labs, and peer-reviewed conference publications.
+          </p>
+          <a class="btn" href="#join">Apply for Membership</a>
+        </div>
+        <div>
+          <svg viewBox="0 0 400 260" width="100%" role="img" aria-label="Illustration of student research collaboration and data security nodes">
+            <rect width="400" height="260" rx="12" fill="#9B1B30" opacity="0.12" />
+            <circle cx="120" cy="130" r="44" fill="#9B1B30" />
+            <circle cx="280" cy="90" r="32" fill="#1E293B" />
+            <circle cx="270" cy="185" r="28" fill="#475569" />
+            <line x1="160" y1="115" x2="250" y2="95" stroke="#9B1B30" stroke-width="4" />
+            <line x1="158" y1="148" x2="244" y2="178" stroke="#9B1B30" stroke-width="4" />
+            <text x="120" y="136" text-anchor="middle" fill="#ffffff" font-size="16" font-weight="bold">LAB</text>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <section id="tracks">
+      <div class="container">
+        <h2>Research Tracks</h2>
+        <div class="cards">
+          <article class="card">
+            <h3>Network &amp; Web Security</h3>
+            <p>Vulnerability analysis, secure web architecture, TLS/PKI auditing, and defensive tooling.</p>
+          </article>
+          <article class="card">
+            <h3>Applied Machine Learning</h3>
+            <p>Anomaly detection in network traffic, NLP for threat intelligence, and reproducible benchmarks.</p>
+          </article>
+          <article class="card">
+            <h3>Scientific Writing</h3>
+            <p>Preparing structured papers, LaTeX typesetting, and presenting at student conferences.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="calendar">
+      <div class="container">
+        <h2>Calendar of Events — December 2026</h2>
+        <div class="filter-bar" role="group" aria-label="Filter events by category">
+          <button class="filter-btn active" type="button" data-filter="all">All Events</button>
+          <button class="filter-btn" type="button" data-filter="seminar">Seminars</button>
+          <button class="filter-btn" type="button" data-filter="workshop">Workshops</button>
+        </div>
+        <table class="calendar-table">
+          <thead>
+            <tr>
+              <th>Date</th>
+              <th>Event</th>
+              <th>Format / Room</th>
+              <th>Category</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr data-cat="seminar">
+              <td>Dec 10, 2026 · 16:00</td>
+              <td>Zero-Trust Architecture in University Networks</td>
+              <td>Room 304 / Hybrid</td>
+              <td>Seminar</td>
+            </tr>
+            <tr data-cat="workshop">
+              <td>Dec 14, 2026 · 15:00</td>
+              <td>Web Accessibility &amp; Lighthouse Auditing Lab</td>
+              <td>Lab 212</td>
+              <td>Workshop</td>
+            </tr>
+            <tr data-cat="seminar">
+              <td>Dec 19, 2026 · 14:00</td>
+              <td>Winter Student Research Pitch Day</td>
+              <td>Main Auditorium</td>
+              <td>Seminar</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="join">
+      <div class="container">
+        <h2>Join the Club</h2>
+        <form id="club-form">
+          <div>
+            <label for="fullname">Full Name</label>
+            <input id="fullname" name="fullname" type="text" required placeholder="Yerdaulet Bekbolat" />
+          </div>
+          <div>
+            <label for="email">University Email</label>
+            <input id="email" name="email" type="email" required placeholder="student@iitu.edu.kz" />
+          </div>
+          <div>
+            <label for="track">Preferred Research Track</label>
+            <select id="track" name="track">
+              <option value="security">Network &amp; Web Security</option>
+              <option value="ml">Applied Machine Learning</option>
+              <option value="writing">Scientific Writing</option>
+            </select>
+          </div>
+          <div class="hp-field" aria-hidden="true">
+            <label for="website">Leave this field blank</label>
+            <input id="website" name="website" type="text" tabindex="-1" autocomplete="off" />
+          </div>
+          <p class="privacy-note">
+            Privacy Notice: Your name, email, and track preference are collected solely to process your club membership
+            application and send event notifications in accordance with the Law of the Republic of Kazakhstan
+            "On personal data and their protection".
+          </p>
+          <button class="btn" type="submit">Submit Application</button>
+          <p id="form-status" class="form-status" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p>&copy; 2026 IITU CyberScience Club · Department of Cybersecurity · Variant 3</p>
+    </div>
+  </footer>
+
+  <script>
+    const filterButtons = document.querySelectorAll(".filter-btn");
+    const rows = document.querySelectorAll(".calendar-table tbody tr");
+    filterButtons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        filterButtons.forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        const f = btn.dataset.filter;
+        rows.forEach((row) => {
+          row.style.display = f === "all" || row.dataset.cat === f ? "" : "none";
+        });
+      });
+    });
+
+    document.getElementById("club-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      if (document.getElementById("website").value !== "") return;
+      document.getElementById("form-status").textContent =
+        "Application received! Check your university email for confirmation.";
+      e.target.reset();
+    });
+  </script>
+</body>
+</html>
